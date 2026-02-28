@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import styles from './Hero.module.css';
+import GenericButton from './ui/GenericButton.astro';
+
+const heroContent = await getEntry('pages', 'hero');
+const { title, subtitle, description, textComplementary } = heroContent?.data ?? {};
+---
+
+<section class={styles.heroContainer}>
+    <div class={styles.heroContent}>
+        <p class={styles.title2}>{subtitle}</p>
+        <h1 class={styles.title}>{title} <span class={styles.title2}>{textComplementary}</span></h1>
+        <p class={styles.description}>{description}</p>
+        <div class={styles.buttonGroup}>
+
+            <GenericButton content="Ver proyectos" color="primary" />
+            <GenericButton content="Contacto" color="secondary" />
+        </div>
+    </div>
+</section>

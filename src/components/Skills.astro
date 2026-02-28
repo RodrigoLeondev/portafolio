@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import SectionTitle from "./ui/SectionTitle.astro";
+import SkillsCard from "./ui/SkillsCard.astro";
+
+const skillsData = await getCollection('skills');
+const sortedSkills = skillsData.sort((a, b) => a.data.order - b.data.order);
+---
+
+<div style="margin-top: 2rem;">
+    <SectionTitle icon="🛠️" title="Habilidades" />
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        {sortedSkills.map((skill) => (
+            <SkillsCard 
+                title={skill.data.title} 
+                tech={skill.data.technologies}
+            />
+        ))}
+    </div>
+</div>

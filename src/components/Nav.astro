@@ -5,23 +5,29 @@ import ThemeToggle from "./ui/ThemeToggle.astro";
 import styles from './Nav.module.css';
 
 const links = [
-    { name: 'Inicio', href: '/' },
-    { name: 'Perfil', href: '/perfil' },
-    { name: 'Experiencia', href: '/experiencia' },
-    { name: 'Proyectos', href: '/proyectos' },
-    { name: 'Skills', href: '/skills' },
-    { name: 'Contacto', href: '/contacto' },
+    { name: 'Inicio', href: '/', icon: '🏠' },
+    { name: 'Perfil', href: '/perfil', icon: '👤' },
+    { name: 'Experiencia', href: '/experiencia', icon: '💼' },
+    { name: 'Proyectos', href: '/proyectos', icon: '📁' },
+    { name: 'Skills', href: '/skills', icon: '⚡' },
+    { name: 'Contacto', href: '/contacto', icon: '✉️' },
 ];
 ---
 
 <nav class={styles.navContainer}>
     <div class={styles.navContent}>
-        <a href="/" class={styles.navLogo}>&lt;    RL /&gt;</a>
-        <div class={styles.navRight}>
+        <a href="/" class={styles.navLogo}>&lt; RL /&gt;</a>
+        <button class={styles.hamburger} id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class={styles.navRight} id="navMenu">
             <ul class={styles.navLinks}>
                 {links.map((link) => (
                     <li>
                         <a href={link.href}>
+                            <span class={styles.icon}>{link.icon}</span>
                             {link.name}
                         </a>
                     </li>
@@ -31,4 +37,22 @@ const links = [
         </div>
     </div>
 </nav>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger?.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu?.classList.toggle('active');
+    });
+
+    const navLinks = navMenu?.querySelectorAll('a');
+    navLinks?.forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger?.classList.remove('active');
+            navMenu?.classList.remove('active');
+        });
+    });
+</script>
 

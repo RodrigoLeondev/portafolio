@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+
+import GenericCard from "./ui/GenericCard.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+ 
+const perfilContent = await getEntry('pages', 'perfil');
+const { description } = perfilContent?.data ?? {};
+---
+
+<div class="perfil-container">
+    <SectionTitle icon="👤" title="Perfil Profesional" />
+    <GenericCard description={description} />
+</div>
+
+<style>
+.perfil-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+</style>

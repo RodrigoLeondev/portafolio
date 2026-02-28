@@ -1,0 +1,48 @@
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .buttonGroup {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .buttonGroup :global(button) {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+.heroContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.heroContent {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.title2{
+  color: #0077b6;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .buttonGroup {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}

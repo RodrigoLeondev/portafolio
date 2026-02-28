@@ -1,0 +1,33 @@
+---
+const { icon, title } = Astro.props;
+---
+
+<div class="section-title">
+    <span class="icon">{icon}</span>
+    <h2>{title}</h2>
+</div>
+
+<style>
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.icon {
+    font-size: 2rem;
+    color: #5b8def;
+}
+
+.section-title h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #f9f9f9;
+    margin: 0;
+}
+
+:root[data-theme="light"] .section-title h2 {
+    color: #0f1419;
+}
+</style>

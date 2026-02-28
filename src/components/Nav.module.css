@@ -1,7 +1,6 @@
 
 .navContainer {
   background-color: #0f1419;
-  /* padding: 1rem 2rem; */
   border-bottom: 1px solid #1a2332;
   position: sticky;
   top: 0;
@@ -44,6 +43,7 @@
   display: flex;
   align-items: center;
   gap: 2rem;
+  border-radius: 15px;
 }
 
 .navLogo {
@@ -79,18 +79,100 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: color 0.3s ease, text-shadow 0.3s ease;
-  display: block;
-  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .navLinks a:hover {
   color: #00d9ff;
   text-shadow: 0 0 8px rgba(0, 217, 255, 0.3);
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  transform: translateX(6px);
+  color: white;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 60;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: #00d9ff;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 3px;
+}
+
+:root[data-theme="light"] .hamburger span {
+  background-color: #0077b6;
+}
+
+.hamburger:global(.active) span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger:global(.active) span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger:global(.active) span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
 }
 
 @media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .navRight {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 40%;
+    height: calc(100vh - 60px);
+    background-color: #0f1419;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    gap: 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+  }
+
+  :root[data-theme="light"] .navRight {
+    background-color: #f9f9f9;
+  }
+
+  .navRight:global(.active) {
+    right: 0;
+  }
+
   .navLinks {
-    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .navLinks a {
+    font-size: 1.1rem;
+    padding: 0.75rem 0;
   }
 
   .navContainer {

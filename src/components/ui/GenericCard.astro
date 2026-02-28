@@ -1,0 +1,217 @@
+---
+const { 
+    title = '', 
+    subtitle = '', 
+    description = '', 
+    tasks = [],
+    period = '' 
+} = Astro.props;
+
+function highlightKeywords(text: string) {
+    if (!text) return '';
+    
+    let result = text;
+    
+    result = result.replace(/TypeScript/gi, '<span class="highlight-ts">TypeScript</span>');
+    result = result.replace(/JavaScript/gi, '<span class="highlight-js">JavaScript</span>');
+    result = result.replace(/React/gi, '<span class="highlight-react">React</span>');
+    result = result.replace(/\.NET/gi, '<span class="highlight-dotnet">.NET</span>');
+    result = result.replace(/C#/gi, '<span class="highlight-csharp">C#</span>');
+    
+    return result;
+}
+
+const highlightedDescription = highlightKeywords(description);
+---
+
+<div class="card">
+    <div class="card-header">
+
+        <h2 class="card-title">{title}</h2>
+        <span class="card-period">{period}</span>
+    </div>
+    <h3 class="card-subtitle">{subtitle}</h3>
+    {description && <p class="card-description" set:html={highlightedDescription}></p>}
+    {tasks && tasks.length > 0 && (
+        <ul class="card-tasks">
+            {tasks.map((task: string) => (
+                <li set:html={highlightKeywords(task)}></li>
+            ))}
+        </ul>
+    )}
+</div>
+
+<style>
+    .card {
+        background-color: #191d24;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #7b899d;
+        margin: 0;
+    }
+    .card-period {
+        font-size: 0.875rem;
+        color: #07bdd5;
+    }
+    .card-subtitle {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #3c83f6;
+        margin: 0.5rem 0;
+    }
+    .card-description {
+        font-size: 0.875rem;
+        color: #7b899d;
+        margin: 0;
+    }
+
+    .card-tasks {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0 0;
+    }
+
+    .card-tasks li {
+        font-size: 0.875rem;
+        color: #7b899d;
+        margin-bottom: 0.5rem;
+        padding-left: 1.25rem;
+        position: relative;
+    }
+
+    .card-tasks li::before {
+        content: "▹";
+        position: absolute;
+        left: 0;
+        color: #0077b6;
+        font-weight: bold;
+    }
+
+    :root[data-theme="light"] .card {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-left: 5px solid #0077b6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    :root[data-theme="light"] .card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    :root[data-theme="light"] .card-title {
+        color: #222;
+    }
+
+    :root[data-theme="light"] .card-period {
+        color: #07bdd5;
+    }
+
+    :root[data-theme="light"] .card-subtitle {
+        color: #0077b6;
+    }
+
+    :root[data-theme="light"] .card-description {
+        color: #555;
+    }
+
+    :root[data-theme="light"] .card-tasks li {
+        color: #555;
+    }
+
+    :root[data-theme="light"] .card-tasks li::before {
+        color: #0077b6;
+    }
+
+    .card-description :global(.highlight-react) {
+        color: #61dafb;
+        font-weight: 600;
+    }
+
+    .card-description :global(.highlight-js) {
+        color: #f7df1e;
+        font-weight: 600;
+    }
+
+    .card-description :global(.highlight-ts) {
+        color: #3178c6;
+        font-weight: 600;
+    }
+
+    .card-description :global(.highlight-csharp),
+    .card-description :global(.highlight-dotnet) {
+        color: #a179dc;
+        font-weight: 600;
+    }
+
+    .card-tasks :global(.highlight-react) {
+        color: #61dafb;
+        font-weight: 600;
+    }
+
+    .card-tasks :global(.highlight-js) {
+        color: #f7df1e;
+        font-weight: 600;
+    }
+
+    .card-tasks :global(.highlight-ts) {
+        color: #3178c6;
+        font-weight: 600;
+    }
+
+    .card-tasks :global(.highlight-csharp),
+    .card-tasks :global(.highlight-dotnet) {
+        color: #a179dc;
+        font-weight: 600;
+    }
+
+    :root[data-theme="light"] .card-description :global(.highlight-react) {
+        color: #0284c7;
+    }
+
+    :root[data-theme="light"] .card-description :global(.highlight-js) {
+        color: #ca8a04;
+    }
+
+    :root[data-theme="light"] .card-description :global(.highlight-ts) {
+        color: #2563eb;
+    }
+
+    :root[data-theme="light"] .card-description :global(.highlight-csharp),
+    :root[data-theme="light"] .card-description :global(.highlight-dotnet) {
+        color: #7c3aed;
+    }
+
+    :root[data-theme="light"] .card-tasks :global(.highlight-react) {
+        color: #0284c7;
+    }
+
+    :root[data-theme="light"] .card-tasks :global(.highlight-js) {
+        color: #ca8a04;
+    }
+
+    :root[data-theme="light"] .card-tasks :global(.highlight-ts) {
+        color: #2563eb;
+    }
+
+    :root[data-theme="light"] .card-tasks :global(.highlight-csharp),
+    :root[data-theme="light"] .card-tasks :global(.highlight-dotnet) {
+        color: #7c3aed;
+    }
+</style>

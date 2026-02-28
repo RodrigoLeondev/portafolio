@@ -1,0 +1,35 @@
+---
+const { content, color, href } = Astro.props
+---
+
+{href ? (
+  <a href={href} class={`generic-button ${color}`}>
+    {content}
+  </a>
+) : (
+  <button class={`generic-button ${color}`}>
+    {content}
+  </button>
+)}
+
+<style>
+.generic-button {
+  padding: 0.75rem 2rem 0.75rem 2rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.generic-button.primary {
+  background-color: #0077b6;
+  color: #f9f9f9;
+}
+
+.generic-button.secondary {
+  background-color: #505152;
+  color: #f9f9f9;
+}
+</style>

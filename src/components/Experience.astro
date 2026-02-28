@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import GenericCard from "./ui/GenericCard.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+  
+const experiences = await getCollection('experience');
+const sortedExperiences = experiences.sort((a, b) => a.data.order - b.data.order);
+---
+
+<div>
+    <SectionTitle icon="💼" title="Experiencia Laboral" />
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        {sortedExperiences.map((exp) => (
+            <GenericCard
+                title={exp.data.title}
+                subtitle={exp.data.subtitle}
+                period={exp.data.period}
+                tasks={exp.data.tasks}
+            />
+        ))}
+    </div>
+</div>
