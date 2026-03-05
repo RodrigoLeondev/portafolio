@@ -1,0 +1,47 @@
+---
+import ExperienceCard from "./ui/ExperienceCard.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+---
+<div class="education-container">
+<SectionTitle title="Educación" icon="🎓" />
+<div class="card-container">
+    <ExperienceCard
+        icon="🏫"
+        title="Desarrollador Web Full Stack"
+        subtitle="Kodemia - Bootcamp de Desarrollo Web"
+        period="2023"
+    />
+      <ExperienceCard
+        icon="🎖️"
+        title="SCRUM Master Certified"
+        subtitle="SCRUMstudy - Certificación de SCRUM Master"
+        period="2024"
+    />
+      <ExperienceCard
+        icon="🎖️"
+        title="ITIL V4"
+        subtitle="AXELOS - En progreso"
+    />
+</div>
+</div>
+
+<style>
+    .education-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    .card-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    }
+</style>

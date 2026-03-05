@@ -1,0 +1,31 @@
+---
+import SectionTitle from "./ui/SectionTitle.astro";
+import ButtonContact from "./ui/ButtonContact.astro";
+---
+
+<div class="contact-container">
+    <SectionTitle title="Contacto" icon="📧" />
+    <p>¿Tienes un proyecto en mente? ¡Hablemos!</p>
+    <div class="button-group">
+        <ButtonContact icon="📧" href={`mailto:${import.meta.env.MAIL}`} textContact="Envíame un correo" />
+        <ButtonContact icon="🔗" href={import.meta.env.LINKEDIN} textContact="Conéctate en LinkedIn" />
+        <ButtonContact icon="🐱" href={import.meta.env.GITHUB} textContact="Visita mi GitHub" />
+        <ButtonContact icon="📞" href={`tel:+${import.meta.env.PHONE.replace(/\s/g, '')}`} textContact={import.meta.env.PHONE} />
+    </div>
+</div>
+
+<style>
+    .contact-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;}
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+</style>

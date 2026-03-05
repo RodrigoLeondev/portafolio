@@ -1,0 +1,82 @@
+---
+const { 
+    title = '', 
+    subtitle = '', 
+    period = '' ,
+    icon = ''
+} = Astro.props;
+---
+
+<div class="card">
+    {icon && <div class="card-icon">{icon}</div>}
+    <h2 class="card-title">{title}</h2>
+    <h3 class="card-subtitle">{subtitle}</h3>
+    {period && <span class="card-period">{period}</span>}
+</div>
+
+<style>
+    .card {
+        background-color: #191d24;
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #fff;
+        margin: 0;
+    }
+
+    .card-subtitle {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #7b899d;
+        margin: 0;
+    }
+
+    .card-period {
+        font-size: 0.875rem;
+        color: #07bdd5;
+        font-weight: 600;
+    }
+
+    :root[data-theme="light"] .card {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    :root[data-theme="light"] .card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    :root[data-theme="light"] .card-title {
+        color: #222;
+    }
+
+    :root[data-theme="light"] .card-subtitle {
+        color: #666;
+    }
+
+    :root[data-theme="light"] .card-period {
+        color: #0077b6;
+    }
+</style>

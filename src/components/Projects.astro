@@ -1,0 +1,58 @@
+---
+import ProjectsCard from "./ui/ProjectsCard.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+
+---
+
+<div class="project-container">
+    <SectionTitle title="Proyectos Destacados" icon="🚀" />
+    <div class="projects-first-row">
+
+        <ProjectsCard
+            title="Landing Page para Centro de Servicios"
+            description="Desarrollé una landing page para un centro de servicios utilizando HTML, CSS y JavaScript. La página presenta un diseño moderno y responsivo, con secciones claras para destacar los servicios ofrecidos, testimonios de clientes y un formulario de contacto integrado."
+            href="https://sc2-astro.vercel.app"
+        />
+        <ProjectsCard
+            title="Landing Page. Abogada ambientalista"
+            description="Desarrollé una landing page para una abogada ambientalista utilizando Astro como framework."
+            href="https://lawyer-astro.vercel.app"
+        />
+        
+    </div>
+    <div class="projects-second-row">
+<ProjectsCard
+            title="Landing Page para Centro de Servicios"
+            description="Desarrollé una landing page para un centro de servicios utilizando HTML, CSS y JavaScript. La página presenta un diseño moderno y responsivo, con secciones claras para destacar los servicios ofrecidos, testimonios de clientes y un formulario de contacto integrado."
+            href="https://sc2-astro.vercel.app"
+        />
+        <ProjectsCard
+            title="Landing Page. Centro de Servicios"
+            description="Desarrollé una landing page para un centro de servicios utilizando HTML, CSS y JavaScript. La página presenta un diseño moderno y responsivo, con secciones claras para destacar los servicios ofrecidos, testimonios de clientes y un formulario de contacto integrado."
+            href="https://sc2-astro.vercel.app"
+        />
+    </div>
+
+</div>
+
+<style>
+.project-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+.projects-first-row, .projects-second-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: 100%;
+}
+
+.projects-second-row {
+    margin: 3rem 0 3rem 0;
+}
+</style>

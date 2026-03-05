@@ -1,0 +1,17 @@
+.footerContainer {
+
+  color: #ffffff;
+  padding: 40px 0; 
+}
+
+.footerText {
+  text-align: center;
+  font-size: 12px;
+}
+.footerMessage {
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+    font-size: 12px;
+
+}

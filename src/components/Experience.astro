@@ -7,9 +7,9 @@ const experiences = await getCollection('experience');
 const sortedExperiences = experiences.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<div>
+<div class="experience-container">
     <SectionTitle icon="💼" title="Experiencia Laboral" />
-    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="card-container">
         {sortedExperiences.map((exp) => (
             <GenericCard
                 title={exp.data.title}
@@ -20,3 +20,22 @@ const sortedExperiences = experiences.sort((a, b) => a.data.order - b.data.order
         ))}
     </div>
 </div>
+
+<style>
+    .experience-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        align-items: center;
+        gap: 2rem;
+    }
+    .card-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+    }
+</style>

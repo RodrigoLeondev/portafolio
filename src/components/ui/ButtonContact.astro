@@ -1,0 +1,42 @@
+---
+interface Props {
+  href: string;
+  textContact: string;
+  icon: string;
+}
+
+const { href, textContact, icon } = Astro.props;
+---
+
+<div class="button-contact">
+    <span class="icon">{icon}</span>
+    <a href={href}>{textContact}</a>
+</div>
+
+<style>
+.button-contact {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #272B35;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+} 
+.button-contact .icon {
+    font-size: 1.2rem;
+}
+.button-contact a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.button-contact:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+    transform: translateY(-2px);
+}
+</style>

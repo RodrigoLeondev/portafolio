@@ -7,9 +7,9 @@ const skillsData = await getCollection('skills');
 const sortedSkills = skillsData.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<div style="margin-top: 2rem;">
+<div class="skills-container">
     <SectionTitle icon="🛠️" title="Habilidades" />
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+    <div class="skills-grid">
         {sortedSkills.map((skill) => (
             <SkillsCard 
                 title={skill.data.title} 
@@ -18,3 +18,21 @@ const sortedSkills = skillsData.sort((a, b) => a.data.order - b.data.order);
         ))}
     </div>
 </div>
+
+<style>
+.skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+</style>
